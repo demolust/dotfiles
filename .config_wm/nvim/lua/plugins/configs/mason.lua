@@ -33,15 +33,12 @@ M.setup = function()
         -- Programming languages LSP's (python, go, C#, C/C++) & formatters
         "python-lsp-server", "black", "pyment",
         "gopls", "goimports", "golines", "gotests", "gofumpt",
-        "omnisharp",
-        --"csharpier",
-        "clang-format", "cmake-language-server", "cmakelang",
+        "clang-format", "cmakelang",
+        --"cmake-language-server",
         "clangd",
-        --"asm-lsp",
         -- Shell LSP's & formatters
         "bash-language-server", "powershell-editor-services",
         "shfmt",
-        --"awk-language-server",
         -- General LSP's (SQL, JSON, YAML, XML, HTML) & formatters
         "sqlls", "sql-formatter", "taplo",
         "html-lsp", "json-lsp", "yaml-language-server",
@@ -56,7 +53,7 @@ M.setup = function()
         -- DevOps LSP's
         "puppet-editor-services", "ansible-language-server", "terraform-ls",
         "dockerfile-language-server", "docker-compose-language-service",
-        "nginx-language-server",
+        --"nginx-language-server",
         -- DevOps linters
         "ansible-lint",
         -- Other languages

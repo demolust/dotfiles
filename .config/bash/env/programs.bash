@@ -96,8 +96,8 @@ export XCOMPOSEFILE="$XDG_CONFIG_HOME"/X11/xcompose
 ### Export locale settings to avoid having issues on apps that expect this value to be set
 export LANGUAGE="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
-export PAGER=$(which less)
-export LESS="-iRrcNK"
+export PAGER="$(command -v less)"
+export LESS="-iRNKF"
 
 if [[ "$(command -v nvim)" ]]; then
   ### Ensure nvim is already installed and configured to use,

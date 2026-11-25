@@ -53,7 +53,7 @@ case "$ACTION" in
     fi
     ;;
   "View log")
-    less "$LOG_FILE"
+    "${PAGER:-less}" "$LOG_FILE"
     ;;
   "Save in current directory")
     cp "$LOG_FILE" "./script-debug.log"

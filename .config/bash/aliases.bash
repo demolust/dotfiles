@@ -68,8 +68,22 @@ fi
 
 if [[ "$(command -v rifle)" ]]; then
   ### Suposse rifle.conf already configured as per the system
+  alias rifle='LESS=-iRNKc rifle'
   alias o='rifle -p 0'
   alias open='rifle -p 0'
+fi
+
+#### Setup pager options for terminal file managers
+for pager_command in lf lfi yazi; do
+  if [[ "$(command -v "$pager_command")" ]]; then
+    alias "$pager_command=LESS=-iRNKc $pager_command"
+  fi
+done
+unset pager_command
+
+#### Setup pager options for Glow
+if [[ "$(command -v glow)" ]]; then
+  alias glow='LESS=-KRc glow'
 fi
 
 ### Setup alias to paly/pause the music in cmus within the cli using cmus-remote, for this a cmus instance must be already running

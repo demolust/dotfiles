@@ -16,7 +16,7 @@ if [[ "$(command -v xdg-terminal-exec)" ]]; then
 fi
 
 ## Enable all wayland sepecific settings per env
-if [[ "$XDG_SESSION_TYPE" == "wayland" ]]; then
+if [[ "${XDG_SESSION_TYPE:-}" == "wayland" ]]; then
   ### Firefox native wayland support
   export MOZ_ENABLE_WAYLAND=1
   ### When in KDE export necessary settings for look and feel customization

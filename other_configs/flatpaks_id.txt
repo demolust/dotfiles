@@ -1,15 +1,22 @@
-app.zen_browser.zen
-com.adilhanney.saber
-com.brave.Browser
-com.github.PintaProject.Pinta
-com.github.flxzt.rnote
+# Managment
 com.github.tchx84.Flatseal
-com.simulide.simulide
-com.usebottles.bottles
-io.github.quodlibet.QuodLibet
 it.mijorus.gearlever
-org.freecad.FreeCAD
-org.kicad.KiCad
-org.librecad.librecad
+# General
 org.localsend.localsend_app
 org.onlyoffice.desktopeditors
+io.github.quodlibet.QuodLibet
+# Browsers
+app.zen_browser.zen
+com.brave.Browser
+# Notes
+com.adilhanney.saber
+com.github.flxzt.rnote
+# CAD
+org.freecad.FreeCAD
+org.librecad.librecad
+# Electronics
+org.kicad.KiCad
+com.simulide.simulide
+# Others
+com.usebottles.bottles
+com.github.PintaProject.Pinta

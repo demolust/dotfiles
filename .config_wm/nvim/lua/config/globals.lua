@@ -23,4 +23,5 @@ local data_path = vim.fn.stdpath("data")
 vim.g.mason_package_path = vim.fs.joinpath(data_path, "mason", "packages")
 
 -- Also need to define user 'home' path for other configs:
-vim.g.home_path = vim.loop.os_homedir()
+local uv = vim.uv
+vim.g.home_path = uv.os_homedir()

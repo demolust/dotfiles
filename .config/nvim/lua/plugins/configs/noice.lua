@@ -64,7 +64,7 @@ M.setup = function()
       signature = {
         enabled = true,
         -- Keep Noice's signature UI, but do not show it immediately when an
-        -- LSP trigger character such as `(` or `,` is typed.
+        -- LSP trigger character such as `(` or `,` is typed
         auto_open = { enabled = false },
       },
       override = {
@@ -75,8 +75,8 @@ M.setup = function()
   })
 
   -- Noice has no configurable auto-open delay, so check for an LSP signature
-  -- trigger only after the user has been idle in Insert mode for 12 seconds.
-  -- This remains filetype-agnostic and uses the same UI as <leader>ls.
+  -- trigger only after the user has been idle in Insert mode for 12 seconds
+  -- This remains filetype-agnostic and uses the same UI as <leader>ls
   local signature_idle_ms = 12000
   local signature_timer = vim.uv.new_timer()
   local signature_group = vim.api.nvim_create_augroup("noice_signature_idle", { clear = true })

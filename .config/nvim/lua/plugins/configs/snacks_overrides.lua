@@ -1,6 +1,6 @@
 local Snacks = require("snacks")
 local Tree = require("snacks.explorer.tree")
-local uv = vim.uv or vim.loop
+local uv = vim.uv
 
 local sort_params = {
   field = "name", -- "name", "size", "time"

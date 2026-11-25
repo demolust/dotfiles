@@ -44,8 +44,8 @@ M.opts = {
   signature = {
     enabled = true,
     -- Signature help can be very large (especially for Python docstrings).  Do
-    -- not open it immediately for LSP trigger characters such as `(` and `,`.
-    -- Noice handles the delayed automatic popup; Blink still handles <C-k>.
+    -- not open it immediately for LSP trigger characters such as `(` and `,`
+    -- Noice handles the delayed automatic popup; Blink still handles <C-k>
     trigger = { enabled = false },
   },
 

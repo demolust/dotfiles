@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 set -Eeo pipefail
-set -x
 
 # shellcheck disable=SC2120,SC1090,SC2154,SC2034
 # SC2120: foo references arguments, but none are ever passed.

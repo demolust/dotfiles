@@ -96,7 +96,6 @@
               - brycensranch/gpu-screen-recorder-git
               - erikreider/SwayNotificationCenter
               - erikreider/swayosd
-              - errornointernet/packages
               - pennbauman/ports
               - lionheartp/Hyprland
             state: present
@@ -165,7 +164,6 @@
               - fd-find
               - glow
               - bat
-              - eza
               - uv
               - lf
               - ranger
@@ -201,6 +199,7 @@
               - dconf
               - gsettings
               - gnome-keyring
+              - gnome-keyring-pam
               - gnome-tweaks
               - gnome-system-monitor
               - qt5ct
@@ -396,7 +395,6 @@
               - xcur2png
               - hyprlang-devel
               - hyprutils-devel
-              - wallust
               - gpu-screen-recorder-ui
               - SwayNotificationCenter
               - swayosd

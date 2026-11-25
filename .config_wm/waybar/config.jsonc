@@ -297,7 +297,7 @@
   },
   "custom/exit": {
     "format": "",
-    "on-click": "wlogout -sb 4",
+    "on-click": "script-launch-wlogout",
     "tooltip": false,
     "tooltip-format": "Powermenu"
   }

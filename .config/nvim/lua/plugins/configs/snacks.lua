@@ -25,7 +25,7 @@ M.opts = {
 
     -- Active scope animation config
     animate = {
-      enabled = vim.fn.has("nvim-0.10") == 1,
+      enabled = true,
       style = "out",
       easing = "linear",
       duration = { step = 20, total = 500 },

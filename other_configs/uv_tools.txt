@@ -1,8 +1,13 @@
+# System
 glances
 isd-tui
+# Development
 posting
 pygments
+# Terminal effects
 terminaltexteffects
+# Documentation
 tldr
-trash-cli
+# Files
 xlsx2csv
+trash-cli

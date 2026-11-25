@@ -22,7 +22,6 @@
               - cargo
               - nodejs
               - npm
-              - dotnet-sdk-8.0
               - luarocks
               - dracut-config-rescue
               - lshw
@@ -82,22 +81,18 @@
               - https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
             state: present
             prerequisite: true
-        - name: Add necessary extra repositories
-          repository:
-            repo_list:
-              - https://download.opensuse.org/repositories/home:justkidding/Fedora_$(rpm -E %fedora)/home:justkidding.repo
-            state: present
+        #- name: Add necessary extra repositories
+        #  repository:
+        #    repo_list:
+        #      - https://download.opensuse.org/repositories/home:justkidding/Fedora_$(rpm -E %fedora)/home:justkidding.repo
+        #    state: present
         - name: Add copr repositories
           repository:
             repo_list:
               - yalter/niri
-              - derisis13/ani-cli
               - wezfurlong/wezterm-nightly
-              - brycensranch/gpu-screen-recorder-git
               - erikreider/SwayNotificationCenter
               - erikreider/swayosd
-              - errornointernet/packages
-              - pennbauman/ports
               - lionheartp/Hyprland
             state: present
         - name: Remove conflicting packages
@@ -165,7 +160,6 @@
               - fd-find
               - glow
               - bat
-              - eza
               - uv
               - lf
               - ranger
@@ -201,6 +195,7 @@
               - dconf
               - gsettings
               - gnome-keyring
+              - gnome-keyring-pam
               - gnome-tweaks
               - gnome-system-monitor
               - qt5ct
@@ -348,7 +343,6 @@
               - rust
               - cargo
               - golang
-              - dotnet-sdk-10.0
               - java-25-openjdk-headless
               - clamav
               - clamd
@@ -375,7 +369,7 @@
         - name: Install extra packages from copr
           package:
             name:
-              - ueberzugpp
+              #- ueberzugpp
               - wezterm
               - niri
               - hyprland
@@ -396,11 +390,9 @@
               - xcur2png
               - hyprlang-devel
               - hyprutils-devel
-              - wallust
-              - gpu-screen-recorder-ui
+              - gpu-screen-recorder
               - SwayNotificationCenter
               - swayosd
-              - ani-cli
             state: present
 
     - name: Ubuntu tasks
@@ -462,6 +454,7 @@
               - gawk
               - openssl
               - wget2
+              - aria2
               - curl
               - jq
               - yq

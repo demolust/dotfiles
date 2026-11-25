@@ -8,15 +8,12 @@ M.opts = {
     "vim", "vimdoc", "lua",
     -- Low level languages
     "c", "cpp",
-    -- Can't be installed as for now (March 2024)
-    -- "asm", "disassembly", "strace",
     -- High level languages
     "python", "requirements",
     "go", "gomod", "gosum", "gowork",
     "c_sharp",
     -- Shells
     "bash",
-    --"tmux",
     -- Data, config & docs
     "sql", "html", "xml", "yaml", "json",
     "regex", "ini", "csv", "toml", "doxygen",
@@ -24,8 +21,6 @@ M.opts = {
     "git_config", "git_rebase", "gitattributes",
     "gitcommit", "gitignore", "kconfig",
     "awk", "diff", "gpg", "ssh_config", "udev",
-    -- Can't be installed as for now (March 2024)
-    --"tmux", "passwd", "pem",
     -- DevOps
     "http", "jq",
     "dockerfile", "puppet", "hcl", "promql",
@@ -35,23 +30,6 @@ M.opts = {
     -- Text / Docs
     "todotxt", "comment", "markdown", "markdown_inline",
     "typescript",
-    "latex",
-
-    --[[ To check for later
-    "groovy", "java", "javascript", "rust",
-    "graphql", "printf", "ispc", "llvm",
-    "pioasm", "nasm",
-    "bitbake", "capnp",
-    "devicetree", "foam",
-    "gn", "gstlaunch", "hurl",
-    "luap", "nasm", "nix",
-    "neorg", "m68k", "po", "proto",
-    "pymanifest", "ql", "query",
-    "re2c", "readline",
-    "robot", "sparql",
-    "systemtap", "tablegen",
-    "textproto", "verilog",
-      ]]
   },
 }
 

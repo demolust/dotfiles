@@ -20,84 +20,95 @@ M.setup = function()
 
   -- Apply global defaults (Neovim 0.11+ style)
   -- Use "*" to apply on_attach and capabilities to every enabled server
-  if vim.lsp.config then
-    vim.lsp.config("*", {
-      on_attach = on_attach,
-      capabilities = capabilities,
-    })
-  end
+  vim.lsp.config("*", {
+    on_attach = on_attach,
+    capabilities = capabilities,
+  })
 
   -- Server Specific Configurations
-  if vim.lsp.config then
-    --Pwsh
-    local pwsh_es_path = vim.fs.joinpath(vim.g.mason_package_path, "powershell-editor-services")
-    vim.lsp.config("powershell_es", {
-      bundle_path = pwsh_es_path,
-      init_options = { enableProfileLoading = false },
-    })
+  --Pwsh
+  local pwsh_es_path = vim.fs.joinpath(vim.g.mason_package_path, "powershell-editor-services")
+  vim.lsp.config("powershell_es", {
+    bundle_path = pwsh_es_path,
+    init_options = { enableProfileLoading = false },
+  })
 
-    -- Go
-    vim.lsp.config("gopls", {
-      settings = {
-        gopls = {
-          completeUnimported = true,
-          usePlaceholders = true,
-          analyses = { unusedparams = true },
+  -- Go
+  vim.lsp.config("gopls", {
+    settings = {
+      gopls = {
+        completeUnimported = true,
+        usePlaceholders = true,
+        analyses = { unusedparams = true },
+      },
+    },
+  })
+
+  -- ltex
+  vim.lsp.config("ltex", {
+    cmd = { "ltex-ls" },
+    settings = {
+      ltex = {
+        checkFrequency = "save",
+        language = "en-US",
+        enabled = true,
+      },
+    },
+    filetypes = { "bibtex", "gitcommit", "org", "markdown", "text" },
+  })
+
+  -- Kubernetes schemas for manifest directories
+  vim.lsp.config("yamlls", {
+    settings = {
+      yaml = {
+        schemas = {
+          kubernetes = {
+            "**/k8s/**/*.yaml",
+            "**/k8s/**/*.yml",
+            "**/kubernetes/**/*.yaml",
+            "**/kubernetes/**/*.yml",
+            "!**/templates/**",
+            "!**/Chart.yaml",
+            "!**/values*.yaml",
+            "!**/values*.yml",
+            "!**/kustomization.yaml",
+            "!**/kustomization.yml",
+          },
         },
       },
-    })
+    },
+  })
 
-    -- ltex
-    vim.lsp.config("ltex", {
-      cmd = { "ltex-ls" },
-      settings = {
-        ltex = {
-          checkFrequency = "save",
-          language = "en-US",
-          enabled = true,
-        },
-      },
-      filetypes = { "bibtex", "gitcommit", "org", "tex", "latex", "markdown", "text" },
-    })
+  -- terraformls currently enables code lenses through an API introduced
+  -- after Neovim 0.11. Guard it so the server can still attach on 0.11
+  vim.lsp.config("terraformls", {
+    init_options = {
+      ignoreSingleFileWarning = true,
+    },
+    on_attach = {
+      on_attach,
+      function(_, bufnr)
+        if vim.lsp.codelens.enable then
+          vim.lsp.codelens.enable(true, { bufnr = bufnr })
+        end
+      end,
+    },
+  })
 
-    -- terraformls currently enables code lenses through an API introduced
-    -- after Neovim 0.11. Guard it so the server can still attach on 0.11.
-    vim.lsp.config("terraformls", {
-      init_options = {
-        ignoreSingleFileWarning = true,
-      },
-      on_attach = {
-        on_attach,
-        function(_, bufnr)
-          if vim.lsp.codelens.enable then
-            vim.lsp.codelens.enable(true, { bufnr = bufnr })
-          end
-        end,
-      },
-    })
-  end
-
-  -- List of standard servers to enable (those without special config)
+  -- Servers to enable
   local servers = {
-    "clangd", "cmake", "sqlls", "jsonls", "yamlls", "omnisharp",
+    "clangd", "cmake", "sqlls", "jsonls", "yamlls",
     "lemminx", "html", "lua_ls", "bashls", "awk_ls", "pylsp",
-    "ts_ls", "puppet", "ansiblels", "terraformls", "taplo",
+    "ts_ls", "puppet", "ansiblels", "terraformls", "tombi",
     "dockerls", "docker_compose_language_service", "nginx_language_server",
+    "gopls", "ltex", "powershell_es",
+    -- ASM support for builds and minor edits
     --"asm_lsp",
   }
 
   -- Enable everything
-  if vim.lsp.enable then
-    vim.lsp.enable(servers)
-    vim.lsp.enable({ "gopls", "ltex" ,"powershell_es"})
-  else
-    -- Fallback for Neovim < 0.11
-    local lspconfig = require("lspconfig")
-    for _, lsp in ipairs(servers) do
-      lspconfig[lsp].setup({ on_attach = on_attach, capabilities = capabilities })
-    end
-    lspconfig.lua_ls.setup({ on_attach = on_attach, capabilities = capabilities })
-  end
+  -- Neovim 0.11+ only
+  vim.lsp.enable(servers)
 end
 
 return M

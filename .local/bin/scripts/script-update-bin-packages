@@ -20,35 +20,42 @@ mkdir -p "$INSTALL_DIR"
 # List of tools with their GitHub repo and how to check their version
 declare -A tools=(
   # Format: [name]='github_repo:binary_name:version_cmd:"base_asset_pattern"'
+  # Files, search, text, and diffs
   [eza]='eza-community/eza:eza:eza --version | awk '\''NR==2 {print $1}'\'' | sed '\''s/^v//'\'':"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
   [bat]='sharkdp/bat:bat:bat --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
   [fd]='sharkdp/fd:fd:fd --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
+  [rg]='BurntSushi/ripgrep:rg:rg --version | awk '\''NR==1 {print $2}'\'':"ripgrep.*$ARCH.*$OS.*(gnu|musl).*(tar.gz|zip)"'
+  [sd]='chmln/sd:sd:sd --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*(gnu|musl).*(tar.gz|zip)"'
   [delta]='dandavison/delta:delta:delta --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
   [dust]='bootandy/dust:dust:dust --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
-  [uv]='astral-sh/uv:uv:uv --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
-  [uvx]='astral-sh/uv:uvx:uvx --version | awk '\''{print $2}'\'':"uv.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
+  # Shell, navigation, and file managers
+  [starship]='starship/starship:starship:starship --version | awk '\''NR==1 {print $2}'\'':"$bin.*$ARCH.*$OS.*(gnu|musl).*(tar.gz|zip)"'
+  [fzf]='junegunn/fzf:fzf:fzf --version | awk '\''{print $1}'\'':"$bin.*$OS.*$ARCH2.*(tar.gz|zip)"'
+  [zoxide]='ajeetdsouza/zoxide:zoxide:zoxide --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*musl.*(tar.gz|zip)"'
+  [lf]='gokcehan/lf:lf:lf --version:"$bin.*$OS.*$ARCH2.*(tar.gz|zip)"'
   [yazi]='sxyazi/yazi:yazi:yazi --version | awk '\''NR==2 {print $2}'\'':"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
   [ya]='sxyazi/yazi:ya:ya --version | awk '\''NR==2 {print $2}'\'':"yazi.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
-  [procs]='dalance/procs:procs:procs --version | awk '\''{print $2}'\'' |sed '\''s/"//'\'':"$bin.*$ARCH.*$OS.*(tar.gz|zip)"'
   [glow]='charmbracelet/glow:glow:glow --version | awk '\''{print $3}'\'':"$bin.*$OS.*($ARCH|$ARCH2).*(tar.gz|zip)"'
   [gum]='charmbracelet/gum:gum:gum --version | awk '\''{print $3}'\''| sed '\''s/^v//'\'':"$bin.*$OS.*($ARCH|$ARCH2).*(tar.gz|zip)"'
+  # System, TUIs, and desktop
+  [procs]='dalance/procs:procs:procs --version | awk '\''{print $2}'\'' |sed '\''s/"//'\'':"$bin.*$ARCH.*$OS.*(tar.gz|zip)"'
   [lazygit]='jesseduffield/lazygit:lazygit:lazygit --version | awk -F '\'','\'' '\''{print $4}'\'' | cut -d '\''='\'' -f 2:"$bin.*$OS.*($ARCH|$ARCH2).*(tar.gz|zip)"'
   [lazydocker]='jesseduffield/lazydocker:lazydocker:lazydocker --version | awk '\''NR==1 {print $2}'\'':"$bin.*$OS.*($ARCH|$ARCH2).*(tar.gz|zip)"'
-  [fzf]='junegunn/fzf:fzf:fzf --version | awk '\''{print $1}'\'':"$bin.*$OS.*$ARCH2.*(tar.gz|zip)"'
-  [lf]='gokcehan/lf:lf:lf --version:"$bin.*$OS.*$ARCH2.*(tar.gz|zip)"'
-  [sunsetr]='psi4j/sunsetr:sunsetr:sunsetr --version | awk '\''NR==1 {print $3}'\'' | sed '\''s/^v//'\'':"$bin.*$ARCH.*$OS.*(tar.gz|zip)"'
-  [walker]='abenz1267/walker:walker:walker --version:"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
-  [elephant]='abenz1267/elephant:elephant:elephant version:"$bin.*$OS.*$ARCH2.*(tar.gz|zip)"'
   [impala]='pythops/impala:impala:impala --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*musl"'
   [bluetui]='pythops/bluetui:bluetui:bluetui --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*musl"'
+  [walker]='abenz1267/walker:walker:walker --version:"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
+  [elephant]='abenz1267/elephant:elephant:elephant version:"$bin.*$OS.*$ARCH2.*(tar.gz|zip)"'
+  [sunsetr]='psi4j/sunsetr:sunsetr:sunsetr --version | awk '\''NR==1 {print $3}'\'' | sed '\''s/^v//'\'':"$bin.*$ARCH.*$OS.*(tar.gz|zip)"'
+  # Development and network tools
+  [uv]='astral-sh/uv:uv:uv --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
+  [uvx]='astral-sh/uv:uvx:uvx --version | awk '\''{print $2}'\'':"uv.*$ARCH.*$OS.*gnu.*(tar.gz|zip)"'
+  [podlet]='containers/podlet:podlet:podlet --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*(gnu|musl).*(tar.xz|zip)"'
   [aichat]='sigoden/aichat:aichat:aichat --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*musl.*(tar.gz|zip)"'
   [xh]='ducaale/xh:xh:xh --version | awk '\''NR==1 {print $2}'\'':"$bin.*$ARCH.*$OS.*musl.*(tar.gz|zip)"'
-  [zoxide]='ajeetdsouza/zoxide:zoxide:zoxide --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*musl.*(tar.gz|zip)"'
-  [sd]='chmln/sd:sd:sd --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*(gnu|musl).*(tar.gz|zip)"'
-  [rg]='BurntSushi/ripgrep:rg:rg --version | awk '\''NR==1 {print $2}'\'':"ripgrep.*$ARCH.*$OS.*(gnu|musl).*(tar.gz|zip)"'
-  [starship]='starship/starship:starship:starship --version | awk '\''NR==1 {print $2}'\'':"$bin.*$ARCH.*$OS.*(gnu|musl).*(tar.gz|zip)"'
-  [podlet]='containers/podlet:podlet:podlet --version | awk '\''{print $2}'\'':"$bin.*$ARCH.*$OS.*(gnu|musl).*(tar.xz|zip)"'
   [gh]='cli/cli:gh:gh --version | awk '\''NR==1 {print $3}'\'':"$bin.*$OS.*$ARCH2.*(tar.gz|zip)"'
+  # Media
+  [yt-dlp]='yt-dlp/yt-dlp:yt-dlp:yt-dlp --version:"yt-dlp"'
+  [ani-cli]='pystardust/ani-cli:ani-cli:ani-cli --version:"ani-cli"'
 )
 
 download_and_install() {

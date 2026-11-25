@@ -32,8 +32,9 @@ fi
 
 if [[ "$(command -v git)" && "$(command -v delta)" ]]; then
   export GIT_PAGER=delta
+  export DELTA_PAGER="$(command -v less) -F -+c"
 elif [[ "$(command -v git)" ]]; then
-  export GIT_PAGER=$(which less)
+  export GIT_PAGER="$(command -v less)"
 fi
 
 if [[ "$(command -v eza)" ]]; then

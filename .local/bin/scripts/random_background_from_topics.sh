@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 set -Eeo pipefail
-set -x
 
 PATH="$HOME/.local/bin:$HOME/.local/bin/scripts:$HOME/bin:$PATH"
 DESKTOP_SESSION_NAME=${DESKTOP_SESSION,,}

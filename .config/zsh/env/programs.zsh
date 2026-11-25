@@ -97,15 +97,15 @@ export XCOMPOSEFILE="$XDG_CONFIG_HOME"/X11/xcompose
 ### Export locale settings to avoid having issues on apps that expect this value to be set
 export LANGUAGE="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
-export PAGER=$(which less)
-export LESS="-iRrcNK"
+export PAGER="$(command -v less)"
+export LESS="-iRNKF"
 
 if [[ "$(command -v nvim)" ]]; then
   ### Ensure nvim is already installed and configured to use,
   ### due to the LSP's servers and grammar analysis provided
-  export EDITOR=$(which nvim)
+  export EDITOR="$(command -v nvim)"
 else
-  export EDITOR=$(which vim)
+  export EDITOR="$(command -v vim)"
 fi
 
 ### Requieres python-pygments to be installed and is used to give ranger color highlight in file previews

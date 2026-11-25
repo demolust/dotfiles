@@ -28,45 +28,54 @@ M.setup = function()
 
   mason_tool_installer.setup({
       ensure_installed = {
-        -- Useful defaults for nvim
-        "lua-language-server", "stylua",
-        -- Programming languages LSP's (python, go, C#, C/C++) & formatters
-        "python-lsp-server", "black", "pyment",
-        "gopls", "goimports", "golines", "gotests", "gofumpt",
-        "omnisharp",
-        --"csharpier",
-        "clang-format", "cmake-language-server", "cmakelang",
-        "clangd",
-        --"asm-lsp",
-        -- Shell LSP's & formatters
+        -- Lua is mainly for tooling configs
+        -- C/C++ is mainly for tooling builds and minor edits
+        -- Python, Go, Lua, C/C++ LSP's
+        "python-lsp-server", "gopls", "lua-language-server", "clangd",
+        --"cmake-language-server",
+        -- Python, Go, Lua, C/C++ Formatters
+        "black", "goimports", "golines", "gofumpt", "stylua", "clang-format", "cmakelang",
+        -- Python, Go, C/C++ Linters
+        "pylint", "golangci-lint", "cpplint", "sonarlint-language-server",
+        -- Python docstrings and Go test generation
+        "pyment", "gotests",
+        -- Shell LSP's
         "bash-language-server", "powershell-editor-services",
+        -- Shell Formatters
         "shfmt",
-        --"awk-language-server",
-        -- General LSP's (SQL, JSON, YAML, XML, HTML) & formatters
-        "sqlls", "sql-formatter", "taplo",
-        "html-lsp", "json-lsp", "yaml-language-server",
-        "lemminx",
-        "prettier", "yamlfmt", "xmlformatter",
-        -- Debuggers (bash, python, go, C#, C/C++)
-        "bash-debug-adapter", "codelldb", "netcoredbg",
-        "debugpy", "delve", "go-debug-adapter",
-        -- Programming language linters
-        "pylint", "cpplint", "sonarlint-language-server", "golangci-lint",
-        "jsonlint", "sqlfluff", "yamllint", "shellcheck",
-        -- DevOps LSP's
+        -- Shell Linters
+        "shellcheck",
+        -- DB's LSP
+        "sqlls",
+        -- DB's formatter
+        "sql-formatter",
+        -- DB's linter
+        "sqlfluff",
+        -- Config and markup LSPs
+        "json-lsp", "yaml-language-server", "lemminx", "tombi", "html-lsp",
+        -- Config and markup formatters
+        "yamlfmt", "xmlformatter",
+        -- Prettier for JSON and HTML
+        "prettier",
+        -- Config and markup linters
+        "jsonlint", "yamllint",
+        -- Debuggers (bash, python, go, C/C++)
+        "bash-debug-adapter", "debugpy", "delve", "go-debug-adapter", "codelldb",
+        -- Infrastructure LSPs
         "puppet-editor-services", "ansible-language-server", "terraform-ls",
         "dockerfile-language-server", "docker-compose-language-service",
-        "nginx-language-server",
-        -- DevOps linters
+        --"nginx-language-server",
+        -- Infrastructure linters
         "ansible-lint",
-        -- Other languages
+        -- JavaScript and TypeScript LSP
         "typescript-language-server",
-        -- Grammar rules & spell checker for text files, markup files, docs files, comments, etc, in various languages
-        -- (en-US, es, de-DE)
-        "ltex-ls", "marksman", "markdown-oxide",
-        --Docs fromatters
-        "latexindent",
-        -- Docs linters
+        -- JavaScript and TypeScript formatter
+        -- Links to prettier
+        -- Markdown LSPs
+        "marksman", "markdown-oxide",
+        -- Grammar and spelling LSP
+        "ltex-ls",
+        -- Documentation linter
         "vale",
       },
     auto_update = false,
